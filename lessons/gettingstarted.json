@@ -33,7 +33,7 @@
         },
         {
             "title": "Play the sound",
-            "description": "Now that Dango has a sound, return to the Code tab.\n\n`Add a Play sound () until done` block underneath `Move 10 Steps`.\n\nSelect the sound you added from its dropdown.\n\nNow Dango will play your chosen sound after moving!"
+            "description": "Now that Dango has a sound, return to the Code tab.\n\nAdd a `Play sound () until done` block underneath `Move 10 Steps`.\n\nSelect the sound you added from its dropdown.\n\nNow Dango will play your chosen sound after moving!"
         },
         {
             "title": "Make Dango talk",
