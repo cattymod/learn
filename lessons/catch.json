@@ -28,6 +28,10 @@
       "description": "At the top of Dango's `when play button clicked` script, add `set Score to 0` and `set Lives to 3`. This resets the game whenever you press Play."
     },
     {
+      "title": "Make Dango Move",
+      "description": "In Dango's first `when play button clicked` script, just after setting Score and Lives, add a `forever` loop. Inside it, add two `if` blocks. In the first one, check `if left arrow key pressed`, then put `change x by -10` inside. In the second one, check `if right arrow key pressed`, then put `change x by 10` inside. Now you can move Dango left and right using your keyboard! **Don't have a keyboard? That's fine!** Just click the fullscreen button in the CattyMod Editor, then turn your device into portrait orientation to use Mobile Controls."
+    },
+    {
       "title": "Add a Collectable Sprite",
       "description": "Choose a new sprite to collect, such as an apple. This sprite will fall from the top of the stage."
     },
@@ -45,11 +49,11 @@
     },
     {
       "title": "Check What the Collectable Touches",
-      "description": "After the repeat block, add `repeat until` with the condition `touching Dango or touching edge`. Inside it, put `change y by -5`. This keeps the collectable falling until it touches Dango or reaches the edge."
+      "description": "After the repeat block, add `repeat until` with the condition `touching Sprite1 or touching edge`. Inside it, put `change y by -5`. This keeps the collectable falling until it touches Dango or reaches the edge."
     },
     {
       "title": "Award Points or Remove a Life",
-      "description": "After the repeat until block, add an `if else` block. If `touching Dango`, use `change Score by 1`. Otherwise, use `change Lives by -1`. Under the if else block, add `delete this clone`."
+      "description": "After the repeat until block, add an `if else` block. If `touching Sprite1`, use `change Score by 1`. Otherwise, use `change Lives by -1`. Under the if else block, add `delete this clone`."
     },
     {
       "title": "Stop Collectables When the Game Ends",
