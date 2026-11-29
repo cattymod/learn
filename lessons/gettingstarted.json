@@ -21,11 +21,11 @@
         },
         {
             "title": "Wait one second",
-            "description": "Let's add a little pause before Dango starts moving.\n\nAdd the `Wait 1 Second` block underneath Go to x 0 y 0.\n\nThis gives you a moment before the animation begins."
+            "description": "Let's add a little pause before Dango starts moving.\n\nAdd the `Wait 1 Second` block underneath `Go to x 0 y 0`.\n\nThis gives you a moment before the animation begins."
         },
         {
             "title": "Move Dango!",
-            "description": "Time to make Dango move!\n\nAdd a `Move 10 Steps` block underneath Wait 1 Second.\n\nDango will now move forward by 10 steps when the project starts."
+            "description": "Time to make Dango move!\n\nAdd a `Move 10 Steps` block underneath `Wait 1 Second`.\n\nDango will now move forward by `10` steps when the project starts."
         },
         {
             "title": "Find a sound",
@@ -33,15 +33,15 @@
         },
         {
             "title": "Play the sound",
-            "description": "Now that Dango has a sound, return to the Code tab.\n\n`Add a Play sound () until done` block underneath Move 10 Steps.\n\nSelect the sound you added from its dropdown.\n\nNow Dango will play your chosen sound after moving!"
+            "description": "Now that Dango has a sound, return to the Code tab.\n\n`Add a Play sound () until done` block underneath `Move 10 Steps`.\n\nSelect the sound you added from its dropdown.\n\nNow Dango will play your chosen sound after moving!"
         },
         {
             "title": "Make Dango talk",
-            "description": "Let's make Dango say something!\n\n`Add a Say () for 2 Seconds` block underneath Play Sound.\n\nType something into the text field, such as:\n\n`Hello, world!`\n\nDango will display your message for 2 seconds."
+            "description": "Let's make Dango say something!\n\n`Add a Say () for 2 Seconds` block underneath Play Sound.\n\nType something into the text field, such as:\n\n`Hello, world!`\n\nDango will display your message for `2` seconds."
         },
         {
             "title": "Move back",
-            "description": "Finally, let's make Dango return to where he started.\n\nAdd a `Move -10 Steps` block underneath `Say () for 2 Seconds`.\n\nSince Dango previously moved 10 steps, moving -10 steps brings it back!"
+            "description": "Finally, let's make Dango return to where he started.\n\nAdd a `Move -10 Steps` block underneath `Say () for 2 Seconds`.\n\nSince Dango previously moved `10` steps, moving `-10` steps brings it back!"
         },
         {
             "title": "Your first project is complete!",
