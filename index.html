@@ -1,0 +1,728 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101827">
+
+    <title>CattyMod Learn</title>
+    <meta name="description" content="Learn to code with CattyMod! Follow interactive lessons, create projects, and explore coding at your own pace.">
+
+    <link rel="icon" href="https://cattymod.app/assets/dango/dango.svg" type="image/svg+xml">
+
+    <script src="https://cattymod.app/assets/navbar.js" defer></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        :root {
+            color-scheme: dark;
+            --background: #101827;
+            --surface: #172235;
+            --surface-hover: #1d2b42;
+            --border: #293950;
+            --blue: #4895f5;
+            --blue-hover: #64a6ff;
+            --text: #edf3fc;
+            --muted: #a0aec2;
+            --subtle: #718198;
+            --radius: 18px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background:
+                radial-gradient(ellipse at 50% 0%, rgba(50, 112, 200, 0.14), transparent 55%),
+                var(--background);
+            color: var(--text);
+            font-family: Inter, ui-sans-serif, system-ui, -apple-system,
+                BlinkMacSystemFont, "Segoe UI", sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button, a {
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .page {
+            width: min(1120px, calc(100% - 40px));
+            margin: 0 auto;
+        }
+
+        /* Hero */
+
+        .hero {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 50px;
+            min-height: 490px;
+            padding: 76px 0 64px;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 620px;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 12px;
+            border: 1px solid rgba(72, 149, 245, 0.28);
+            border-radius: 999px;
+            background: rgba(72, 149, 245, 0.09);
+            color: #9bc8ff;
+            font-size: 13px;
+            font-weight: 650;
+            letter-spacing: 0.02em;
+        }
+
+        .eyebrow i {
+            width: 15px;
+            height: 15px;
+        }
+
+        h1 {
+            margin: 24px 0 18px;
+            font-size: clamp(42px, 6vw, 68px);
+            line-height: 1.04;
+            letter-spacing: -0.055em;
+            font-weight: 800;
+        }
+
+        h1 span {
+            color: var(--blue);
+        }
+
+        .hero-description {
+            max-width: 540px;
+            margin: 0;
+            color: var(--muted);
+            font-size: 18px;
+            line-height: 1.75;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 30px;
+        }
+
+        .button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            min-height: 48px;
+            padding: 0 19px;
+            border: 1px solid transparent;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 700;
+            transition: 160ms ease;
+        }
+
+        .button i {
+            width: 17px;
+            height: 17px;
+        }
+
+        .button-primary {
+            background: var(--blue);
+            color: #071525;
+            box-shadow: 0 5px 22px rgba(72, 149, 245, 0.2);
+        }
+
+        .button-primary:hover {
+            background: var(--blue-hover);
+            transform: translateY(-2px);
+        }
+
+        .button-secondary {
+            border-color: var(--border);
+            background: rgba(255, 255, 255, 0.035);
+            color: var(--text);
+        }
+
+        .button-secondary:hover {
+            background: var(--surface-hover);
+            border-color: #405574;
+            transform: translateY(-2px);
+        }
+
+        .hero-art {
+            position: relative;
+            display: flex;
+            flex: 0 0 330px;
+            align-items: center;
+            justify-content: center;
+            min-height: 330px;
+        }
+
+        .hero-glow {
+            position: absolute;
+            width: 290px;
+            height: 290px;
+            border-radius: 50%;
+            background: rgba(56, 133, 231, 0.16);
+            filter: blur(55px);
+        }
+
+        .hero-art img {
+            position: relative;
+            z-index: 1;
+            width: min(100%, 290px);
+            max-height: 320px;
+            object-fit: contain;
+            filter: drop-shadow(0 20px 35px rgba(0, 0, 0, 0.3));
+            animation: float 5s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
+        }
+
+        /* Section headings */
+
+        .section {
+            padding: 54px 0;
+        }
+
+        .section-heading {
+            display: flex;
+            align-items: end;
+            justify-content: space-between;
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .section-heading h2 {
+            margin: 0 0 8px;
+            font-size: clamp(25px, 4vw, 32px);
+            letter-spacing: -0.035em;
+        }
+
+        .section-heading p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        .section-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 42px;
+            height: 42px;
+            margin-bottom: 12px;
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            background: var(--surface);
+            color: #8dbfff;
+        }
+
+        .section-icon i {
+            width: 20px;
+            height: 20px;
+        }
+
+        /* Lesson cards */
+
+        .lesson-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .lesson-card {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            min-height: 245px;
+            padding: 25px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            background: linear-gradient(145deg, #1a2940, #152033);
+            transition: 180ms ease;
+        }
+
+        .lesson-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(72, 149, 245, 0.65);
+            background: linear-gradient(145deg, #20334f, #18263b);
+            box-shadow: 0 16px 38px rgba(0, 0, 0, 0.16);
+        }
+
+        .lesson-card-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .lesson-number {
+            color: #8dbfff;
+            font-size: 12px;
+            font-weight: 750;
+            letter-spacing: 0.09em;
+            text-transform: uppercase;
+        }
+
+        .lesson-card-icon {
+            display: grid;
+            place-items: center;
+            width: 44px;
+            height: 44px;
+            border: 1px solid rgba(72, 149, 245, 0.22);
+            border-radius: 13px;
+            background: rgba(72, 149, 245, 0.11);
+            color: #9bc8ff;
+        }
+
+        .lesson-card-icon i {
+            width: 21px;
+            height: 21px;
+        }
+
+        .lesson-card h3 {
+            margin: 21px 0 9px;
+            font-size: 21px;
+            letter-spacing: -0.025em;
+        }
+
+        .lesson-card p {
+            max-width: 420px;
+            margin: 0;
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .lesson-card-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-top: auto;
+            padding-top: 25px;
+            color: #9bc8ff;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .lesson-card-footer i {
+            width: 17px;
+            height: 17px;
+            transition: transform 160ms ease;
+        }
+
+        .lesson-card:hover .lesson-card-footer i {
+            transform: translateX(4px);
+        }
+
+        /* Studio banner */
+
+        .studio-banner {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 30px;
+            margin: 35px 0 75px;
+            padding: 35px;
+            overflow: hidden;
+            border: 1px solid rgba(72, 149, 245, 0.3);
+            border-radius: 22px;
+            background:
+                radial-gradient(circle at 90% 20%, rgba(72, 149, 245, 0.2), transparent 35%),
+                linear-gradient(120deg, #192b45, #172438);
+        }
+
+        .studio-copy {
+            position: relative;
+            z-index: 1;
+        }
+
+        .studio-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            margin-bottom: 12px;
+            color: #9bc8ff;
+            font-size: 12px;
+            font-weight: 750;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .studio-label i {
+            width: 15px;
+            height: 15px;
+        }
+
+        .studio-banner h2 {
+            margin: 0 0 10px;
+            font-size: clamp(23px, 4vw, 30px);
+            letter-spacing: -0.035em;
+        }
+
+        .studio-banner p {
+            max-width: 570px;
+            margin: 0;
+            color: var(--muted);
+            font-size: 15px;
+            line-height: 1.7;
+        }
+
+        .studio-banner .button {
+            position: relative;
+            z-index: 1;
+            flex-shrink: 0;
+        }
+
+        /* Footer */
+
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 25px 0 35px;
+        }
+
+        .footer-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            color: var(--subtle);
+            font-size: 13px;
+        }
+
+        .footer-brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            color: var(--muted);
+            font-weight: 700;
+        }
+
+        .footer-brand img {
+            width: 25px;
+            height: 25px;
+            object-fit: contain;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+
+        .footer-links a:hover {
+            color: var(--text);
+        }
+
+        /* Responsive */
+
+        @media (max-width: 760px) {
+            .hero {
+                min-height: auto;
+                padding: 65px 0 45px;
+                gap: 10px;
+            }
+
+            .hero-art {
+                flex-basis: 220px;
+                min-height: 240px;
+            }
+
+            .hero-art img {
+                max-height: 230px;
+            }
+
+            .hero-glow {
+                width: 200px;
+                height: 200px;
+            }
+
+            .hero-description {
+                font-size: 16px;
+            }
+
+            .studio-banner {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 560px) {
+            .page {
+                width: min(100% - 32px, 1120px);
+            }
+
+            .hero {
+                flex-direction: column-reverse;
+                align-items: flex-start;
+                padding-top: 35px;
+            }
+
+            .hero-art {
+                align-self: center;
+                flex-basis: auto;
+                width: 190px;
+                min-height: 175px;
+            }
+
+            .hero-art img {
+                width: 175px;
+                max-height: 175px;
+            }
+
+            .hero-glow {
+                width: 150px;
+                height: 150px;
+            }
+
+            h1 {
+                margin-top: 18px;
+                font-size: 46px;
+            }
+
+            .hero-actions {
+                width: 100%;
+            }
+
+            .hero-actions .button {
+                flex: 1;
+            }
+
+            .section {
+                padding: 38px 0;
+            }
+
+            .lesson-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .lesson-card {
+                min-height: 220px;
+            }
+
+            .studio-banner {
+                margin: 20px 0 55px;
+                padding: 25px;
+            }
+
+            .studio-banner .button {
+                width: 100%;
+            }
+
+            .footer-inner {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                scroll-behavior: auto !important;
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Shared CattyMod navigation -->
+    <!-- navbar.js handles rendering the site navbar. -->
+
+    <main class="page">
+
+        <!-- Hero -->
+        <section class="hero">
+            <div class="hero-content">
+                <div class="eyebrow">
+                    <i data-lucide="graduation-cap"></i>
+                    YOUR CODING JOURNEY STARTS HERE
+                </div>
+
+                <h1>
+                    Welcome to<br>
+                    <span>CattyMod Learn.</span>
+                </h1>
+
+                <p class="hero-description">
+                    Learn how to create projects, explore coding concepts,
+                    and bring your ideas to life with CattyMod. Follow a lesson
+                    at your own pace and build something awesome!
+                </p>
+
+                <div class="hero-actions">
+                    <a class="button button-primary"
+                       href="https://learn.cattymod.app/editor?manifest=https%3A%2F%2Flearn.cattymod.app%2Flessons%2Fgettingstarted.json">
+                        <i data-lucide="play"></i>
+                        Start learning
+                    </a>
+
+                    <a class="button button-secondary" href="#lessons">
+                        <i data-lucide="book-open"></i>
+                        Browse lessons
+                    </a>
+                </div>
+            </div>
+
+            <div class="hero-art">
+                <div class="hero-glow"></div>
+                <img
+                    src="https://cattymod.app/assets/dango/dango.svg"
+                    alt="Dango, the CattyMod mascot"
+                >
+            </div>
+        </section>
+
+        <!-- Lessons -->
+        <section class="section" id="lessons">
+            <div class="section-heading">
+                <div>
+                    <div class="section-icon">
+                        <i data-lucide="library-big"></i>
+                    </div>
+                    <h2>Choose a lesson</h2>
+                    <p>Pick a tutorial and start making something!</p>
+                </div>
+            </div>
+
+            <div class="lesson-grid">
+
+                <a class="lesson-card"
+                   href="https://learn.cattymod.app/editor?manifest=https%3A%2F%2Flearn.cattymod.app%2Flessons%2Fgettingstarted.json">
+
+                    <div class="lesson-card-top">
+                        <span class="lesson-number">Lesson 01</span>
+                        <div class="lesson-card-icon">
+                            <i data-lucide="rocket"></i>
+                        </div>
+                    </div>
+
+                    <h3>Getting Started</h3>
+
+                    <p>
+                        New to CattyMod? Get familiar with the editor,
+                        learn the basics, and create your first project.
+                    </p>
+
+                    <div class="lesson-card-footer">
+                        Start lesson
+                        <i data-lucide="arrow-right"></i>
+                    </div>
+                </a>
+
+                <a class="lesson-card"
+                   href="https://learn.cattymod.app/editor?manifest=https%3A%2F%2Flearn.cattymod.app%2Flessons%2Fcatch.json">
+
+                    <div class="lesson-card-top">
+                        <span class="lesson-number">Lesson 02</span>
+                        <div class="lesson-card-icon">
+                            <i data-lucide="gamepad-2"></i>
+                        </div>
+                    </div>
+
+                    <h3>Make a Catch Game</h3>
+
+                    <p>
+                        Build a playable catching game! Add movement,
+                        collect objects, keep score, and create a game-over system.
+                    </p>
+
+                    <div class="lesson-card-footer">
+                        Start lesson
+                        <i data-lucide="arrow-right"></i>
+                    </div>
+                </a>
+
+            </div>
+        </section>
+
+        <!-- Freestyle coding -->
+        <section class="studio-banner">
+            <div class="studio-copy">
+                <div class="studio-label">
+                    <i data-lucide="code-2"></i>
+                    READY TO EXPLORE?
+                </div>
+
+                <h2>Prefer to code freestyle?</h2>
+
+                <p>
+                    You don't have to follow a tutorial! If you would like
+                    to code freestyle and create whatever you imagine,
+                    head over to CattyMod Studio.
+                </p>
+            </div>
+
+            <a class="button button-primary"
+               href="https://studio.cattymod.app/"
+               target="_blank"
+               rel="noopener noreferrer">
+                Open CattyMod Studio
+                <i data-lucide="external-link"></i>
+            </a>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="page footer-inner">
+            <a class="footer-brand" href="https://learn.cattymod.app/">
+                <img src="https://cattymod.app/assets/dango/dango.svg" alt="">
+                CattyMod Learn
+            </a>
+
+            <div class="footer-links">
+                <a href="https://cattymod.app/">CattyMod</a>
+                <a href="https://studio.cattymod.app/">Studio</a>
+                <a href="https://cattymod.app/copilot">Copilot</a>
+            </div>
+
+            <span>Learn something awesome.</span>
+        </div>
+    </footer>
+
+    <script>
+        function renderIcons() {
+            if (window.lucide) {
+                window.lucide.createIcons();
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", renderIcons);
+        window.addEventListener("load", renderIcons);
+    </script>
+
+</body>
+</html>
