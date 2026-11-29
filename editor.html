@@ -7,8 +7,10 @@
 
     <title>CattyMod Learn</title>
 
-    <!-- Lucide Icons -->
+    <!-- Libraries -->
     <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
 
     <style>
         :root {
@@ -245,6 +247,8 @@
         .lesson-heading {
             padding: 22px 20px 18px;
             flex-shrink: 0;
+            overflow-y: auto;
+            max-height: 55%;
         }
 
         .lesson-label {
@@ -281,6 +285,29 @@
             color: var(--muted);
             font-size: 12px;
             line-height: 1.65;
+        }
+
+        /* XDTUBE VIDEO */
+
+        .lesson-video {
+            display: none;
+            width: 100%;
+            margin-top: 16px;
+        }
+
+        .lesson-video.visible {
+            display: block;
+        }
+
+        .lesson-video iframe {
+            display: block;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            height: auto;
+
+            border: 1px solid var(--border);
+            border-radius: 7px;
+            background: #080d16;
         }
 
         /* PROGRESS */
@@ -337,12 +364,14 @@
         }
 
         .step-list::-webkit-scrollbar,
-        .step-content::-webkit-scrollbar {
+        .step-content::-webkit-scrollbar,
+        .lesson-heading::-webkit-scrollbar {
             width: 5px;
         }
 
         .step-list::-webkit-scrollbar-thumb,
-        .step-content::-webkit-scrollbar-thumb {
+        .step-content::-webkit-scrollbar-thumb,
+        .lesson-heading::-webkit-scrollbar-thumb {
             background: #35445a;
             border-radius: 5px;
         }
@@ -498,11 +527,67 @@
             line-height: 1.4;
         }
 
+        /* FULL MARKDOWN STYLING */
+
         .step-description {
             color: #b3bfd0;
             font-size: 12.5px;
             line-height: 1.85;
             overflow-wrap: anywhere;
+        }
+
+        .step-description > :first-child {
+            margin-top: 0;
+        }
+
+        .step-description > :last-child {
+            margin-bottom: 0;
+        }
+
+        .step-description p {
+            margin: 0 0 13px;
+        }
+
+        .step-description h1,
+        .step-description h2,
+        .step-description h3,
+        .step-description h4,
+        .step-description h5,
+        .step-description h6 {
+            color: var(--text);
+            line-height: 1.4;
+            margin: 18px 0 9px;
+            font-weight: 650;
+        }
+
+        .step-description h1 { font-size: 22px; }
+        .step-description h2 { font-size: 19px; }
+        .step-description h3 { font-size: 16px; }
+        .step-description h4 { font-size: 14px; }
+        .step-description h5 { font-size: 13px; }
+        .step-description h6 { font-size: 12px; }
+
+        .step-description strong {
+            color: #e5eaf2;
+            font-weight: 700;
+        }
+
+        .step-description em {
+            color: #d1dbea;
+        }
+
+        .step-description del {
+            color: var(--subtle);
+        }
+
+        .step-description a {
+            color: #80b5ff;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .step-description a:hover {
+            color: #b2d3ff;
         }
 
         .step-description code {
@@ -519,9 +604,106 @@
             font-size: .91em;
         }
 
-        .step-description .description-line {
+        .step-description pre {
+            margin: 12px 0 16px;
+            padding: 12px;
+
+            overflow-x: auto;
+
+            border: 1px solid var(--border);
+            border-radius: 7px;
+
+            background: #101827;
+            color: #d8e5f5;
+
+            line-height: 1.6;
+            tab-size: 4;
+        }
+
+        .step-description pre code {
             display: block;
-            min-height: 1em;
+            padding: 0;
+            border: 0;
+            border-radius: 0;
+            background: transparent;
+            color: inherit;
+            font-size: 11px;
+            white-space: pre;
+        }
+
+        .step-description ul,
+        .step-description ol {
+            margin: 8px 0 14px;
+            padding-left: 23px;
+        }
+
+        .step-description li {
+            padding-left: 3px;
+            margin: 4px 0;
+        }
+
+        .step-description li::marker {
+            color: var(--blue-hover);
+        }
+
+        .step-description blockquote {
+            margin: 12px 0;
+            padding: 8px 12px;
+
+            border-left: 3px solid var(--blue);
+            border-radius: 0 5px 5px 0;
+
+            background: rgba(57, 135, 237, .08);
+            color: #aebed2;
+        }
+
+        .step-description blockquote > :last-child {
+            margin-bottom: 0;
+        }
+
+        .step-description hr {
+            height: 1px;
+            margin: 18px 0;
+            border: 0;
+            background: var(--border);
+        }
+
+        .step-description img {
+            display: block;
+            max-width: 100%;
+            height: auto;
+            margin: 12px 0;
+            border-radius: 6px;
+        }
+
+        .step-description table {
+            display: block;
+            width: 100%;
+            overflow-x: auto;
+            border-collapse: collapse;
+            margin: 12px 0 16px;
+            font-size: 11px;
+        }
+
+        .step-description th,
+        .step-description td {
+            padding: 7px 9px;
+            border: 1px solid var(--border);
+            text-align: left;
+        }
+
+        .step-description th {
+            background: var(--panel);
+            color: var(--text);
+        }
+
+        .step-description tr:nth-child(even) td {
+            background: rgba(255,255,255,.025);
+        }
+
+        .step-description input[type="checkbox"] {
+            accent-color: var(--blue);
+            margin-right: 6px;
         }
 
         /* NAVIGATION */
@@ -591,7 +773,7 @@
             background: #fff;
         }
 
-        iframe {
+        .editor-container > iframe {
             display: block;
             width: 100%;
             height: 100%;
@@ -769,6 +951,18 @@
 
                     <p id="lessonDescription"></p>
 
+                    <!-- OPTIONAL XDTUBE VIDEO -->
+
+                    <div class="lesson-video" id="lessonVideo">
+                        <iframe
+                            id="lessonVideoFrame"
+                            title="CattyMod Intro"
+                            frameborder="0"
+                            allow="autoplay; fullscreen; picture-in-picture"
+                            allowfullscreen
+                        ></iframe>
+                    </div>
+
                 </section>
 
                 <!-- PROGRESS -->
@@ -893,6 +1087,9 @@
         const EDITOR_URL =
             "https://studio.cattymod.app/editor";
 
+        const XDTUBE_EMBED_URL =
+            "https://xdtube.lovable.app/embed/";
+
         const query = new URLSearchParams(
             window.location.search
         );
@@ -907,10 +1104,12 @@
         const editor = document.getElementById("editor");
 
         const status = document.getElementById("status");
-        const statusText = document.getElementById("statusText");
 
         const lessonTitle = document.getElementById("lessonTitle");
         const lessonDescription = document.getElementById("lessonDescription");
+
+        const lessonVideo = document.getElementById("lessonVideo");
+        const lessonVideoFrame = document.getElementById("lessonVideoFrame");
 
         const stepList = document.getElementById("stepList");
         const stepCounter = document.getElementById("stepCounter");
@@ -971,39 +1170,55 @@
         }
 
         // ==========================================
-        // INLINE CODE FORMATTING
+        // XDTUBE VIDEO
         // ==========================================
 
-        function renderDescription(element, text) {
-            element.replaceChildren();
+        function renderLessonVideo() {
+            const videoId = manifest.xdtube;
 
-            const lines = String(text || "").split("\n");
+            if (
+                typeof videoId !== "string" ||
+                !/^[a-zA-Z0-9_-]+$/.test(videoId)
+            ) {
+                lessonVideo.classList.remove("visible");
+                lessonVideoFrame.removeAttribute("src");
+                return;
+            }
 
-            lines.forEach((line, index) => {
-                const parts = line.split(/(`[^`]+`)/g);
+            lessonVideoFrame.src =
+                XDTUBE_EMBED_URL + encodeURIComponent(videoId);
 
-                parts.forEach(part => {
-                    if (
-                        part.startsWith("`") &&
-                        part.endsWith("`") &&
-                        part.length >= 2
-                    ) {
-                        const code = document.createElement("code");
+            lessonVideo.classList.add("visible");
+        }
 
-                        code.textContent = part.slice(1, -1);
+        // ==========================================
+        // MARKDOWN RENDERING
+        // ==========================================
 
-                        element.appendChild(code);
-                    } else {
-                        element.appendChild(
-                            document.createTextNode(part)
-                        );
-                    }
-                });
+        function renderMarkdown(element, markdown) {
+            const source = String(markdown || "");
 
-                if (index < lines.length - 1) {
-                    element.appendChild(
-                        document.createElement("br")
-                    );
+            const html = marked.parse(source, {
+                gfm: true,
+                breaks: true
+            });
+
+            element.innerHTML = DOMPurify.sanitize(html, {
+                USE_PROFILES: {
+                    html: true
+                }
+            });
+
+            // Make external links open in a new tab.
+            element.querySelectorAll("a").forEach(link => {
+                const href = link.getAttribute("href") || "";
+
+                if (
+                    href.startsWith("https://") ||
+                    href.startsWith("http://")
+                ) {
+                    link.target = "_blank";
+                    link.rel = "noopener noreferrer";
                 }
             });
         }
@@ -1096,7 +1311,7 @@
             stepTitle.textContent =
                 step.title || "Untitled step";
 
-            renderDescription(
+            renderMarkdown(
                 stepDescription,
                 step.description || ""
             );
@@ -1125,6 +1340,9 @@
                     block: "nearest"
                 });
             }
+
+            // Keep instructions at the top after changing steps.
+            stepContent.scrollTop = 0;
         }
 
         // ==========================================
@@ -1156,7 +1374,8 @@
         document.addEventListener("keydown", event => {
             if (
                 event.target instanceof HTMLInputElement ||
-                event.target instanceof HTMLTextAreaElement
+                event.target instanceof HTMLTextAreaElement ||
+                event.target?.isContentEditable
             ) {
                 return;
             }
@@ -1291,28 +1510,23 @@
         function showError(message) {
             status.classList.remove("hidden");
 
-            status.innerHTML = `
-                <i data-lucide="alert-circle"
-                   style="width:28px;height:28px;color:#e58b8b">
-                </i>
-                <span style="max-width:340px;text-align:center;padding:0 20px">
-                    ${escapeHTML(message)}
-                </span>
-            `;
+            status.replaceChildren();
+
+            const icon = document.createElement("i");
+            icon.setAttribute("data-lucide", "alert-circle");
+            icon.style.cssText =
+                "width:28px;height:28px;color:#e58b8b";
+
+            const text = document.createElement("span");
+            text.style.cssText =
+                "max-width:340px;text-align:center;padding:0 20px";
+            text.textContent = message;
+
+            status.append(icon, text);
 
             lucide.createIcons();
 
             console.error(message);
-        }
-
-        function escapeHTML(value) {
-            return String(value).replace(/[&<>"']/g, char => ({
-                "&": "&amp;",
-                "<": "&lt;",
-                ">": "&gt;",
-                '"': "&quot;",
-                "'": "&#39;"
-            })[char]);
         }
 
         // ==========================================
@@ -1371,6 +1585,9 @@
 
                 lessonDescription.textContent =
                     manifest.description || "";
+
+                // Show the optional XDTube video, if provided.
+                renderLessonVideo();
 
                 renderSteps();
 
