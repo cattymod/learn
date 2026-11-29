@@ -29,7 +29,7 @@
         },
         {
             "title": "Find a sound",
-            "description": "Let's give Dango a sound!\n\n1. Open the Sounds tab.\n2. Browse the available sounds.\n3. Choose a sound and add it to Dango.\n\nDango doesn't have a sound by default, so you'll need to choose one yourself!"
+            "description": "Let's give Dango a sound!\n\n1. Open the Sounds tab.\n2. Browse the available sounds by clicking \"Choose a sound\".\n3. Choose a sound and add it to Dango.\n\nDango doesn't have a sound by default, so you'll need to choose one yourself!"
         },
         {
             "title": "Play the sound",
