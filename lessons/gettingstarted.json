@@ -37,7 +37,7 @@
         },
         {
             "title": "Make Dango talk",
-            "description": "Let's make Dango say something!\n\n`Add a Say () for 2 Seconds` block underneath Play Sound.\n\nType something into the text field, such as:\n\n`Hello, world!`\n\nDango will display your message for `2` seconds."
+            "description": "Let's make Dango say something!\n\nAdd a `Say () for 2 Seconds` block underneath Play Sound.\n\nType something into the text field, such as:\n\n`Hello, world!`\n\nDango will display your message for `2` seconds."
         },
         {
             "title": "Move back",
