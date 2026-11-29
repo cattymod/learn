@@ -1,0 +1,71 @@
+{
+  "title": "Make a Catch Game",
+  "parameters": [],
+  "hash": "0",
+  "steps": [
+    {
+      "title": "Choose a Backdrop",
+      "description": "Open the Backdrops tab and choose the **Boardwalk** backdrop. You can choose another backdrop if you prefer!"
+    },
+    {
+      "title": "Position Dango",
+      "description": "In the Dango sprite, add a `when play button clicked` block and attach a `go to x: 0 y: 0` block. Drag Dango on the stage to where you want him to stand. Look at the Y value underneath the stage and put that number into the Y input of your block. Press Play to check that Dango is standing on the floor."
+    },
+    {
+      "title": "Create the Score Variable",
+      "description": "Open Variables and rename `My Variable` to `Score`. Make sure it is available to all sprites."
+    },
+    {
+      "title": "Create the Lives Variable",
+      "description": "Create another variable called `Lives`. Make sure it is available to all sprites too."
+    },
+    {
+      "title": "Show Your Variables",
+      "description": "Make sure both `Score` and `Lives` are checked in the Variables list so they appear on the stage."
+    },
+    {
+      "title": "Set Up the Game",
+      "description": "At the top of Dango's `when play button clicked` script, add `set Score to 0` and `set Lives to 3`. This resets the game whenever you press Play."
+    },
+    {
+      "title": "Add a Collectable Sprite",
+      "description": "Choose a new sprite to collect, such as an apple. This sprite will fall from the top of the stage."
+    },
+    {
+      "title": "Hide the Original Collectable",
+      "description": "In your collectable sprite, make this script: `when play button clicked` → `hide` → `forever` → `create a clone of myself` → `wait 1.5 seconds`. The original sprite stays hidden while its clones fall."
+    },
+    {
+      "title": "Start Each Clone",
+      "description": "Add a separate script: `when I start as a clone` → `go to x: (pick random -200 to 200) y: 209` → `show`. Each clone will appear at a random position along the top of the stage."
+    },
+    {
+      "title": "Make the Collectable Fall",
+      "description": "Under the `show` block, add `repeat 25` → `change y by -5`. This makes the collectable fall down the stage, without saying it reached the edge, because the top of the screen is technically an \"edge\"."
+    },
+    {
+      "title": "Check What the Collectable Touches",
+      "description": "After the repeat block, add `repeat until` with the condition `touching Dango or touching edge`. Inside it, put `change y by -5`. This keeps the collectable falling until it touches Dango or reaches the edge."
+    },
+    {
+      "title": "Award Points or Remove a Life",
+      "description": "After the repeat until block, add an `if else` block. If `touching Dango`, use `change Score by 1`. Otherwise, use `change Lives by -1`. Under the if else block, add `delete this clone`."
+    },
+    {
+      "title": "Stop Collectables When the Game Ends",
+      "description": "In the collectable sprite, add another script: `when I receive message1` → `stop other scripts in sprite` → `delete this clone`. This removes falling collectables when the game ends."
+    },
+    {
+      "title": "Set Up the Game Over Check",
+      "description": "Back in Dango's sprite, add a separate `when play button clicked` script. Put `wait 0.25 seconds` → `wait until Lives = 0` → `stop other scripts in sprite` → `broadcast message1`."
+    },
+    {
+      "title": "Show the Final Score",
+      "description": "Under the broadcast block, add a `say` block with `join (You died! You scored ) (join (Score) (.) )`. This tells the player their final score."
+    },
+    {
+      "title": "Test Your Catch Game!",
+      "description": "Press Play! Catch the falling collectables with Dango to earn points. Each collectable that reaches the bottom costs one life. When you run out of lives, the game ends and Dango displays your final score. Have fun!"
+    }
+  ]
+}
