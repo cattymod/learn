@@ -1,0 +1,51 @@
+{
+    "title": "Make Your First Project",
+    "description": "Create your first CattyMod project with Dango!",
+
+    "parameters": [],
+
+    "hash": "0",
+
+    "steps": [
+        {
+            "title": "Welcome!",
+            "description": "Welcome to your first CattyMod project!\n\nIn this tutorial, you'll make Dango move, play a sound, say something, and then return to where it started.\n\nLet's get started!"
+        },
+        {
+            "title": "Meet Dango",
+            "description": "This is Dango, your default sprite!\n\nA sprite is a character or object that you can program using blocks.\n\nWe'll use Dango throughout this tutorial."
+        },
+        {
+            "title": "Add the starting position",
+            "description": "First, let's make sure Dango always starts in the same place.\n\nAdd these blocks:\n\n1. When play button clicked\n2. Go to x 0 y 0\n\nThis makes Dango return to the center whenever you start your project."
+        },
+        {
+            "title": "Wait one second",
+            "description": "Let's add a little pause before Dango starts moving.\n\nAdd the Wait 1 Second block underneath Go to x 0 y 0.\n\nThis gives you a moment before the animation begins."
+        },
+        {
+            "title": "Move Dango!",
+            "description": "Time to make Dango move!\n\nAdd a Move 10 Steps block underneath Wait 1 Second.\n\nDango will now move forward by 10 steps when the project starts."
+        },
+        {
+            "title": "Find a sound",
+            "description": "Let's give Dango a sound!\n\n1. Open the Sounds tab.\n2. Browse the available sounds.\n3. Choose a sound and add it to Dango.\n\nDango doesn't have a sound by default, so you'll need to choose one yourself!"
+        },
+        {
+            "title": "Play the sound",
+            "description": "Now that Dango has a sound, return to the Code tab.\n\nAdd a Play Sound () block underneath Move 10 Steps.\n\nSelect the sound you added from its dropdown.\n\nNow Dango will play your chosen sound after moving!"
+        },
+        {
+            "title": "Make Dango talk",
+            "description": "Let's make Dango say something!\n\nAdd a Say () for 2 Seconds block underneath Play Sound.\n\nType something into the text field, such as:\n\nHello, world!\n\nDango will display your message for 2 seconds."
+        },
+        {
+            "title": "Move back",
+            "description": "Finally, let's make Dango return to where it started.\n\nAdd a Move -10 Steps block underneath Say () for 2 Seconds.\n\nSince Dango previously moved 10 steps, moving -10 steps brings it back!"
+        },
+        {
+            "title": "Your first project is complete!",
+            "description": "Congratulations! You've made your first CattyMod project!\n\nYour complete code should look like this:\n\nWhen play button clicked\nGo to x 0 y 0\nWait 1 Second\nMove 10 Steps\nPlay Sound ()\nSay () for 2 Seconds\nMove -10 Steps\n\nClick the play button to test your project!\n\nYou can change the sound and the message to make it your own. Have fun!"
+        }
+    ]
+}
