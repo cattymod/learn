@@ -1,1624 +1,1217 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#111827">
-
-    <title>CattyMod Learn</title>
-
-    <!-- Libraries -->
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
-
-    <style>
-        :root {
-            color-scheme: dark;
-
-            --background: #111827;
-            --header: #161f2e;
-            --sidebar: #161f2e;
-            --panel: #1b2638;
-            --panel-hover: #243248;
-
-            --border: #2a374b;
-
-            --blue: #3987ed;
-            --blue-hover: #4b96f5;
-            --blue-subtle: rgba(57, 135, 237, 0.12);
-
-            --text: #e5eaf2;
-            --muted: #94a3b8;
-            --subtle: #64748b;
-
-            --sidebar-width: 330px;
-            --header-height: 56px;
-
-            --transition: 180ms ease;
-        }
-
-        * {
-            box-sizing: border-box;
-        }
-
-        html, body {
-            width: 100%;
-            height: 100%;
-            margin: 0;
-        }
-
-        body {
-            overflow: hidden;
-            background: var(--background);
-            color: var(--text);
-            font-family:
-                Inter,
-                -apple-system,
-                BlinkMacSystemFont,
-                "Segoe UI",
-                sans-serif;
-            font-size: 14px;
-        }
-
-        button, a {
-            font: inherit;
-        }
-
-        button {
-            color: inherit;
-        }
-
-        /* HEADER */
-
-        .header {
-            height: var(--header-height);
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            padding: 0 16px;
-
-            background: var(--header);
-            border-bottom: 1px solid var(--border);
-
-            position: relative;
-            z-index: 10;
-        }
-
-        .icon-button {
-            width: 34px;
-            height: 34px;
-
-            display: grid;
-            place-items: center;
-
-            background: transparent;
-            border: 1px solid transparent;
-            border-radius: 6px;
-
-            color: var(--muted);
-            cursor: pointer;
-
-            transition: var(--transition);
-        }
-
-        .icon-button:hover {
-            color: var(--text);
-            background: var(--panel-hover);
-            border-color: var(--border);
-        }
-
-        .icon-button svg {
-            width: 17px;
-            height: 17px;
-        }
-
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 9px;
-
-            color: var(--text);
-            text-decoration: none;
-
-            font-size: 15px;
-            font-weight: 650;
-            letter-spacing: -0.3px;
-        }
-
-        .brand-mark {
-            width: 27px;
-            height: 27px;
-
-            display: grid;
-            place-items: center;
-
-            background: var(--blue);
-            color: white;
-            border-radius: 6px;
-        }
-
-        .brand-mark svg {
-            width: 16px;
-            height: 16px;
-        }
-
-        .header-divider {
-            width: 1px;
-            height: 21px;
-            background: var(--border);
-            margin: 0 4px;
-        }
-
-        .header-section {
-            color: var(--muted);
-            font-size: 13px;
-        }
-
-        .header-spacer {
-            flex: 1;
-        }
-
-        .copilot-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-
-            height: 34px;
-            padding: 0 11px;
-
-            border: 1px solid #34445b;
-            border-radius: 6px;
-
-            color: #c5d9f5;
-            background: #1a2b42;
-
-            text-decoration: none;
-            font-size: 12px;
-            font-weight: 600;
-
-            transition: var(--transition);
-        }
-
-        .copilot-link:hover {
-            background: #233c5c;
-            border-color: #46678f;
-            color: white;
-        }
-
-        .copilot-link svg {
-            width: 15px;
-            height: 15px;
-            color: #73aaff;
-        }
-
-        .header-progress {
-            color: var(--muted);
-            font-size: 12px;
-            font-variant-numeric: tabular-nums;
-        }
-
-        /* MAIN LAYOUT */
-
-        .layout {
-            display: flex;
-            width: 100%;
-            height: calc(100% - var(--header-height));
-            overflow: hidden;
-        }
-
-        /* SIDEBAR */
-
-        .sidebar {
-            width: var(--sidebar-width);
-            min-width: var(--sidebar-width);
-
-            display: flex;
-            flex-direction: column;
-
-            background: var(--sidebar);
-            border-right: 1px solid var(--border);
-
-            overflow: hidden;
-
-            transition:
-                width 220ms ease,
-                min-width 220ms ease;
-        }
-
-        .sidebar.collapsed {
-            width: 0;
-            min-width: 0;
-            border-right: none;
-        }
-
-        .sidebar-content {
-            width: var(--sidebar-width);
-            min-width: var(--sidebar-width);
-            height: 100%;
-
-            display: flex;
-            flex-direction: column;
-            overflow: hidden;
-        }
-
-        /* LESSON HEADER */
-
-        .lesson-heading {
-            padding: 22px 20px 18px;
-            flex-shrink: 0;
-            overflow-y: auto;
-            max-height: 55%;
-        }
-
-        .lesson-label {
-            display: flex;
-            align-items: center;
-            gap: 7px;
-
-            margin-bottom: 11px;
-
-            color: var(--blue-hover);
-            font-size: 10px;
-            font-weight: 700;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-        }
-
-        .lesson-label svg {
-            width: 13px;
-            height: 13px;
-        }
-
-        .lesson-heading h1 {
-            margin: 0 0 7px;
-
-            font-size: 20px;
-            line-height: 1.35;
-            font-weight: 650;
-            letter-spacing: -0.5px;
-        }
-
-        .lesson-heading p {
-            margin: 0;
-
-            color: var(--muted);
-            font-size: 12px;
-            line-height: 1.65;
-        }
-
-        /* XDTUBE VIDEO */
-
-        .lesson-video {
-            display: none;
-            width: 100%;
-            margin: 0 0 16px;
-        }
-
-        .lesson-video.visible {
-            display: block;
-        }
-
-        .lesson-video iframe {
-            display: block;
-            width: 100%;
-            aspect-ratio: 16 / 9;
-            height: auto;
-
-            border: 1px solid var(--border);
-            border-radius: 7px;
-            background: #080d16;
-        }
-
-        /* PROGRESS */
-
-        .progress-section {
-            padding: 13px 20px 17px;
-            border-bottom: 1px solid var(--border);
-            flex-shrink: 0;
-        }
-
-        .progress-info {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 9px;
-        }
-
-        .progress-info span:first-child {
-            color: var(--muted);
-            font-size: 10px;
-            font-weight: 700;
-            letter-spacing: .7px;
-        }
-
-        .progress-info span:last-child {
-            color: var(--blue-hover);
-            font-size: 11px;
-            font-weight: 650;
-        }
-
-        .progress-track {
-            height: 4px;
-            background: #29374c;
-            border-radius: 5px;
-            overflow: hidden;
-        }
-
-        .progress-fill {
-            width: 0%;
-            height: 100%;
-            background: var(--blue);
-            transition: width 250ms ease;
-        }
-
-        /* STEP LIST */
-
-        .step-list {
-            flex: 1 1 57%;
-            min-height: 65px;
-
-            padding: 10px 11px;
-            overflow-y: auto;
-            overscroll-behavior: contain;
-        }
-
-        .step-list::-webkit-scrollbar,
-        .step-content::-webkit-scrollbar,
-        .lesson-heading::-webkit-scrollbar {
-            width: 5px;
-        }
-
-        .step-list::-webkit-scrollbar-thumb,
-        .step-content::-webkit-scrollbar-thumb,
-        .lesson-heading::-webkit-scrollbar-thumb {
-            background: #35445a;
-            border-radius: 5px;
-        }
-
-        .step-item {
-            display: flex;
-            align-items: center;
-            gap: 11px;
-
-            width: 100%;
-            padding: 10px 10px;
-            margin-bottom: 2px;
-
-            border: none;
-            border-radius: 5px;
-            background: transparent;
-
-            color: #a5b2c5;
-            text-align: left;
-            cursor: pointer;
-
-            transition:
-                background var(--transition),
-                color var(--transition);
-        }
-
-        .step-item:hover {
-            background: rgba(255,255,255,.035);
-            color: var(--text);
-        }
-
-        .step-item.active {
-            background: var(--blue-subtle);
-            color: white;
-        }
-
-        .step-item.active .step-index {
-            background: var(--blue);
-            color: white;
-            border-color: var(--blue);
-        }
-
-        .step-index {
-            width: 24px;
-            height: 24px;
-            flex-shrink: 0;
-
-            display: grid;
-            place-items: center;
-
-            border: 1px solid #39475b;
-            border-radius: 5px;
-
-            color: var(--muted);
-            font-size: 10px;
-            font-weight: 650;
-        }
-
-        .step-item.completed .step-index {
-            color: #79cda4;
-            border-color: #39765b;
-            background: rgba(57, 170, 112, .1);
-        }
-
-        .step-item.completed .step-index svg {
-            width: 13px;
-            height: 13px;
-        }
-
-        .step-name {
-            flex: 1;
-            font-size: 12px;
-            font-weight: 550;
-            line-height: 1.4;
-        }
-
-        /* RESIZE HANDLE */
-
-        .resize-handle {
-            height: 12px;
-            flex: 0 0 12px;
-
-            display: flex;
-            justify-content: center;
-            align-items: center;
-
-            cursor: row-resize;
-            touch-action: none;
-
-            background: var(--sidebar);
-            border-top: 1px solid var(--border);
-            border-bottom: 1px solid var(--border);
-
-            transition: background var(--transition);
-        }
-
-        .resize-handle::after {
-            content: "";
-
-            width: 34px;
-            height: 3px;
-
-            border-radius: 5px;
-            background: #45546b;
-
-            transition:
-                background var(--transition),
-                width var(--transition);
-        }
-
-        .resize-handle:hover,
-        .resize-handle.dragging {
-            background: var(--panel-hover);
-        }
-
-        .resize-handle:hover::after,
-        .resize-handle.dragging::after {
-            width: 48px;
-            background: var(--blue);
-        }
-
-        /* STEP INSTRUCTIONS */
-
-        .step-content {
-            flex: 0 0 43%;
-            min-height: 90px;
-
-            display: flex;
-            flex-direction: column;
-
-            padding: 18px 20px 16px;
-
-            overflow-y: auto;
-            overscroll-behavior: contain;
-        }
-
-        .step-counter {
-            margin-bottom: 9px;
-
-            color: var(--blue-hover);
-            font-size: 10px;
-            font-weight: 700;
-            letter-spacing: .8px;
-            text-transform: uppercase;
-        }
-
-        .step-content h2 {
-            margin: 0 0 13px;
-
-            font-size: 17px;
-            font-weight: 650;
-            letter-spacing: -.3px;
-            line-height: 1.4;
-        }
-
-        /* FULL MARKDOWN STYLING */
-
-        .step-description {
-            color: #b3bfd0;
-            font-size: 12.5px;
-            line-height: 1.85;
-            overflow-wrap: anywhere;
-        }
-
-        .step-description > :first-child {
-            margin-top: 0;
-        }
-
-        .step-description > :last-child {
-            margin-bottom: 0;
-        }
-
-        .step-description p {
-            margin: 0 0 13px;
-        }
-
-        .step-description h1,
-        .step-description h2,
-        .step-description h3,
-        .step-description h4,
-        .step-description h5,
-        .step-description h6 {
-            color: var(--text);
-            line-height: 1.4;
-            margin: 18px 0 9px;
-            font-weight: 650;
-        }
-
-        .step-description h1 { font-size: 22px; }
-        .step-description h2 { font-size: 19px; }
-        .step-description h3 { font-size: 16px; }
-        .step-description h4 { font-size: 14px; }
-        .step-description h5 { font-size: 13px; }
-        .step-description h6 { font-size: 12px; }
-
-        .step-description strong {
-            color: #e5eaf2;
-            font-weight: 700;
-        }
-
-        .step-description em {
-            color: #d1dbea;
-        }
-
-        .step-description del {
-            color: var(--subtle);
-        }
-
-        .step-description a {
-            color: #80b5ff;
-            text-decoration: underline;
-            text-underline-offset: 3px;
-        }
-
-        .step-description a:hover {
-            color: #b2d3ff;
-        }
-
-        .step-description code {
-            display: inline;
-            padding: 2px 5px;
-
-            border: 1px solid rgba(79, 148, 238, .22);
-            border-radius: 4px;
-
-            background: rgba(57, 135, 237, .12);
-            color: #88baff;
-
-            font-family: "Cascadia Code", Consolas, monospace;
-            font-size: .91em;
-        }
-
-        .step-description pre {
-            margin: 12px 0 16px;
-            padding: 12px;
-
-            overflow-x: auto;
-
-            border: 1px solid var(--border);
-            border-radius: 7px;
-
-            background: #101827;
-            color: #d8e5f5;
-
-            line-height: 1.6;
-            tab-size: 4;
-        }
-
-        .step-description pre code {
-            display: block;
-            padding: 0;
-            border: 0;
-            border-radius: 0;
-            background: transparent;
-            color: inherit;
-            font-size: 11px;
-            white-space: pre;
-        }
-
-        .step-description ul,
-        .step-description ol {
-            margin: 8px 0 14px;
-            padding-left: 23px;
-        }
-
-        .step-description li {
-            padding-left: 3px;
-            margin: 4px 0;
-        }
-
-        .step-description li::marker {
-            color: var(--blue-hover);
-        }
-
-        .step-description blockquote {
-            margin: 12px 0;
-            padding: 8px 12px;
-
-            border-left: 3px solid var(--blue);
-            border-radius: 0 5px 5px 0;
-
-            background: rgba(57, 135, 237, .08);
-            color: #aebed2;
-        }
-
-        .step-description blockquote > :last-child {
-            margin-bottom: 0;
-        }
-
-        .step-description hr {
-            height: 1px;
-            margin: 18px 0;
-            border: 0;
-            background: var(--border);
-        }
-
-        .step-description img {
-            display: block;
-            max-width: 100%;
-            height: auto;
-            margin: 12px 0;
-            border-radius: 6px;
-        }
-
-        .step-description table {
-            display: block;
-            width: 100%;
-            overflow-x: auto;
-            border-collapse: collapse;
-            margin: 12px 0 16px;
-            font-size: 11px;
-        }
-
-        .step-description th,
-        .step-description td {
-            padding: 7px 9px;
-            border: 1px solid var(--border);
-            text-align: left;
-        }
-
-        .step-description th {
-            background: var(--panel);
-            color: var(--text);
-        }
-
-        .step-description tr:nth-child(even) td {
-            background: rgba(255,255,255,.025);
-        }
-
-        .step-description input[type="checkbox"] {
-            accent-color: var(--blue);
-            margin-right: 6px;
-        }
-
-        /* NAVIGATION */
-
-        .navigation {
-            display: flex;
-            gap: 8px;
-
-            margin-top: auto;
-            padding-top: 20px;
-        }
-
-        .nav-button {
-            height: 36px;
-            flex: 1;
-
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 7px;
-
-            border: 1px solid var(--border);
-            border-radius: 5px;
-
-            background: var(--panel);
-            color: var(--text);
-
-            font-size: 11px;
-            font-weight: 650;
-
-            cursor: pointer;
-            transition: var(--transition);
-        }
-
-        .nav-button:hover:not(:disabled) {
-            background: var(--panel-hover);
-            border-color: #465a76;
-        }
-
-        .nav-button svg {
-            width: 14px;
-            height: 14px;
-        }
-
-        .nav-button.primary {
-            background: var(--blue);
-            border-color: var(--blue);
-            color: white;
-        }
-
-        .nav-button.primary:hover:not(:disabled) {
-            background: var(--blue-hover);
-            border-color: var(--blue-hover);
-        }
-
-        .nav-button:disabled {
-            opacity: .35;
-            cursor: not-allowed;
-        }
-
-        /* EDITOR */
-
-        .editor-container {
-            flex: 1;
-            min-width: 0;
-            position: relative;
-            background: #fff;
-        }
-
-        .editor-container > iframe {
-            display: block;
-            width: 100%;
-            height: 100%;
-            border: none;
-            background: white;
-        }
-
-        /* LOADING */
-
-        .status {
-            position: absolute;
-            inset: 0;
-            z-index: 2;
-
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 13px;
-
-            background: var(--background);
-            color: var(--muted);
-            font-size: 12px;
-
-            transition: opacity 200ms, visibility 200ms;
-        }
-
-        .status.hidden {
-            opacity: 0;
-            visibility: hidden;
-            pointer-events: none;
-        }
-
-        .spinner {
-            width: 25px;
-            height: 25px;
-
-            border: 2px solid #2b3c53;
-            border-top-color: var(--blue);
-            border-radius: 50%;
-
-            animation: spin .75s linear infinite;
-        }
-
-        @keyframes spin {
-            to {
-                transform: rotate(360deg);
-            }
-        }
-
-        /* RESIZING */
-
-        body.resizing,
-        body.resizing * {
-            cursor: row-resize !important;
-            user-select: none !important;
-        }
-
-        /* MOBILE */
-
-        @media (max-width: 700px) {
-            :root {
-                --sidebar-width: min(330px, 88vw);
-            }
-
-            .sidebar {
-                position: absolute;
-                top: 0;
-                bottom: 0;
-                left: 0;
-                z-index: 5;
-                height: 100%;
-                box-shadow: 8px 0 25px rgba(0,0,0,.2);
-            }
-
-            .sidebar.collapsed {
-                box-shadow: none;
-            }
-
-            .header-section,
-            .header-divider {
-                display: none;
-            }
-
-            .brand {
-                font-size: 14px;
-            }
-
-            .copilot-link {
-                padding: 0 8px;
-            }
-
-            .copilot-link span {
-                display: none;
-            }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            *,
-            *::before,
-            *::after {
-                animation-duration: .01ms !important;
-                transition-duration: .01ms !important;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#111827">
+<title>CattyMod Learn</title>
+
+<script src="https://unpkg.com/lucide@latest"></script>
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
+
+<style>
+:root {
+    color-scheme: dark;
+    --background: #111827;
+    --header: #161f2e;
+    --sidebar: #161f2e;
+    --panel: #1b2638;
+    --panel-hover: #243248;
+    --border: #2a374b;
+    --blue: #3987ed;
+    --blue-hover: #4b96f5;
+    --blue-subtle: rgba(57,135,237,.12);
+    --text: #e5eaf2;
+    --muted: #94a3b8;
+    --subtle: #64748b;
+    --sidebar-width: 330px;
+    --header-height: 56px;
+    --transition: 180ms ease;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+}
+
+body {
+    overflow: hidden;
+    background: var(--background);
+    color: var(--text);
+    font-family: Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    font-size: 14px;
+}
+
+button,a { font: inherit; }
+button { color: inherit; }
+
+.header {
+    height: var(--header-height);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 16px;
+    background: var(--header);
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    z-index: 10;
+}
+
+.icon-button {
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    color: var(--muted);
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.icon-button:hover {
+    color: var(--text);
+    background: var(--panel-hover);
+    border-color: var(--border);
+}
+
+.icon-button svg { width: 17px; height: 17px; }
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--text);
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 650;
+    letter-spacing: -.3px;
+}
+
+.brand-mark {
+    width: 27px;
+    height: 27px;
+    display: grid;
+    place-items: center;
+    background: var(--blue);
+    color: white;
+    border-radius: 6px;
+}
+
+.brand-mark svg { width: 16px; height: 16px; }
+
+.header-divider {
+    width: 1px;
+    height: 21px;
+    background: var(--border);
+    margin: 0 4px;
+}
+
+.header-section { color: var(--muted); font-size: 13px; }
+.header-spacer { flex: 1; }
+
+.copilot-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 34px;
+    padding: 0 11px;
+    border: 1px solid #34445b;
+    border-radius: 6px;
+    color: #c5d9f5;
+    background: #1a2b42;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+.copilot-link:hover {
+    background: #233c5c;
+    border-color: #46678f;
+    color: white;
+}
+
+.copilot-link svg { width: 15px; height: 15px; color: #73aaff; }
+
+.header-progress {
+    color: var(--muted);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+}
+
+/* MAIN LAYOUT */
+
+.layout {
+    display: flex;
+    width: 100%;
+    height: calc(100% - var(--header-height));
+    overflow: hidden;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width: var(--sidebar-width);
+    min-width: var(--sidebar-width);
+    display: flex;
+    flex-direction: column;
+    background: var(--sidebar);
+    border-right: 1px solid var(--border);
+    overflow: hidden;
+    transition: width 220ms ease,min-width 220ms ease;
+}
+
+.sidebar.collapsed {
+    width: 0;
+    min-width: 0;
+    border-right: none;
+}
+
+.sidebar-content {
+    width: var(--sidebar-width);
+    min-width: var(--sidebar-width);
+    height: 100%;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* LESSON HEADER */
+
+.lesson-heading {
+    padding: 22px 20px 18px;
+    flex: 0 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    max-height: 55%;
+    scrollbar-width: thin;
+}
+
+.lesson-label {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 11px;
+    color: var(--blue-hover);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.lesson-label svg { width: 13px; height: 13px; }
+
+.lesson-heading h1 {
+    margin: 0 0 7px;
+    font-size: 20px;
+    line-height: 1.35;
+    font-weight: 650;
+    letter-spacing: -.5px;
+}
+
+.lesson-heading p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.65;
+}
+
+/* VIDEO */
+
+.lesson-video {
+    display: none;
+    width: 100%;
+    margin: 0 0 16px;
+}
+
+.lesson-video.visible { display: block; }
+
+.lesson-video iframe {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    height: auto;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: #080d16;
+}
+
+/* PROGRESS */
+
+.progress-section {
+    padding: 13px 20px 17px;
+    border-bottom: 1px solid var(--border);
+    flex: 0 0 auto;
+}
+
+.progress-info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 9px;
+}
+
+.progress-info span:first-child {
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .7px;
+}
+
+.progress-info span:last-child {
+    color: var(--blue-hover);
+    font-size: 11px;
+    font-weight: 650;
+}
+
+.progress-track {
+    height: 4px;
+    background: #29374c;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    width: 0%;
+    height: 100%;
+    background: var(--blue);
+    transition: width 250ms ease;
+}
+
+/* STEP LIST */
+
+.step-list {
+    flex: 0 1 57%;
+    min-height: 0;
+    height: 0;
+    padding: 10px 11px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: #35445a transparent;
+}
+
+.step-item {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 2px;
+    border: none;
+    border-radius: 5px;
+    background: transparent;
+    color: #a5b2c5;
+    text-align: left;
+    cursor: pointer;
+    transition: background var(--transition),color var(--transition);
+}
+
+.step-item:hover {
+    background: rgba(255,255,255,.035);
+    color: var(--text);
+}
+
+.step-item.active {
+    background: var(--blue-subtle);
+    color: white;
+}
+
+.step-item.active .step-index {
+    background: var(--blue);
+    color: white;
+    border-color: var(--blue);
+}
+
+.step-index {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border: 1px solid #39475b;
+    border-radius: 5px;
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 650;
+}
+
+.step-item.completed .step-index {
+    color: #79cda4;
+    border-color: #39765b;
+    background: rgba(57,170,112,.1);
+}
+
+.step-item.completed .step-index svg {
+    width: 13px;
+    height: 13px;
+}
+
+.step-name {
+    flex: 1;
+    font-size: 12px;
+    font-weight: 550;
+    line-height: 1.4;
+}
+
+/* RESIZE HANDLE */
+
+.resize-handle {
+    height: 12px;
+    flex: 0 0 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: row-resize;
+    touch-action: none;
+    user-select: none;
+    background: var(--sidebar);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    transition: background var(--transition);
+}
+
+.resize-handle::after {
+    content: "";
+    width: 34px;
+    height: 3px;
+    border-radius: 5px;
+    background: #45546b;
+    transition: background var(--transition),width var(--transition);
+}
+
+.resize-handle:hover,
+.resize-handle.dragging {
+    background: var(--panel-hover);
+}
+
+.resize-handle:hover::after,
+.resize-handle.dragging::after {
+    width: 48px;
+    background: var(--blue);
+}
+
+/* STEP CONTENT */
+
+.step-content {
+    flex: 0 1 43%;
+    height: 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 18px 20px 0;
+    overflow: hidden;
+}
+
+.step-scroll {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: #35445a transparent;
+    padding-bottom: 12px;
+}
+
+.step-counter {
+    margin-bottom: 9px;
+    color: var(--blue-hover);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .8px;
+    text-transform: uppercase;
+}
+
+.step-content h2 {
+    margin: 0 0 13px;
+    font-size: 17px;
+    font-weight: 650;
+    letter-spacing: -.3px;
+    line-height: 1.4;
+}
+
+/* MARKDOWN */
+
+.step-description {
+    color: #b3bfd0;
+    font-size: 12.5px;
+    line-height: 1.85;
+    overflow-wrap: anywhere;
+}
+
+.step-description > :first-child { margin-top: 0; }
+.step-description > :last-child { margin-bottom: 0; }
+.step-description p { margin: 0 0 13px; }
+
+.step-description h1,
+.step-description h2,
+.step-description h3,
+.step-description h4,
+.step-description h5,
+.step-description h6 {
+    color: var(--text);
+    line-height: 1.4;
+    margin: 18px 0 9px;
+    font-weight: 650;
+}
+
+.step-description h1 { font-size: 22px; }
+.step-description h2 { font-size: 19px; }
+.step-description h3 { font-size: 16px; }
+.step-description h4 { font-size: 14px; }
+.step-description h5 { font-size: 13px; }
+.step-description h6 { font-size: 12px; }
+
+.step-description strong { color: #e5eaf2; font-weight: 700; }
+.step-description em { color: #d1dbea; }
+.step-description del { color: var(--subtle); }
+
+.step-description a {
+    color: #80b5ff;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.step-description a:hover { color: #b2d3ff; }
+
+.step-description code {
+    display: inline;
+    padding: 2px 5px;
+    border: 1px solid rgba(79,148,238,.22);
+    border-radius: 4px;
+    background: rgba(57,135,237,.12);
+    color: #88baff;
+    font-family: "Cascadia Code",Consolas,monospace;
+    font-size: .91em;
+}
+
+.step-description pre {
+    margin: 12px 0 16px;
+    padding: 12px;
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: #101827;
+    color: #d8e5f5;
+    line-height: 1.6;
+    tab-size: 4;
+}
+
+.step-description pre code {
+    display: block;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: inherit;
+    font-size: 11px;
+    white-space: pre;
+}
+
+.step-description ul,
+.step-description ol {
+    margin: 8px 0 14px;
+    padding-left: 23px;
+}
+
+.step-description li { padding-left: 3px; margin: 4px 0; }
+.step-description li::marker { color: var(--blue-hover); }
+
+.step-description blockquote {
+    margin: 12px 0;
+    padding: 8px 12px;
+    border-left: 3px solid var(--blue);
+    border-radius: 0 5px 5px 0;
+    background: rgba(57,135,237,.08);
+    color: #aebed2;
+}
+
+.step-description blockquote > :last-child { margin-bottom: 0; }
+
+.step-description hr {
+    height: 1px;
+    margin: 18px 0;
+    border: 0;
+    background: var(--border);
+}
+
+.step-description img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 12px 0;
+    border-radius: 6px;
+}
+
+.step-description table {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    border-collapse: collapse;
+    margin: 12px 0 16px;
+    font-size: 11px;
+}
+
+.step-description th,
+.step-description td {
+    padding: 7px 9px;
+    border: 1px solid var(--border);
+    text-align: left;
+}
+
+.step-description th {
+    background: var(--panel);
+    color: var(--text);
+}
+
+.step-description tr:nth-child(even) td {
+    background: rgba(255,255,255,.025);
+}
+
+.step-description input[type="checkbox"] {
+    accent-color: var(--blue);
+    margin-right: 6px;
+}
+
+/* FIXED NAVIGATION FOOTER */
+
+.navigation {
+    display: flex;
+    flex: 0 0 auto;
+    gap: 8px;
+    margin-top: 0;
+    padding: 12px 0 16px;
+    background: var(--sidebar);
+    border-top: 1px solid var(--border);
+}
+
+.nav-button {
+    height: 36px;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    background: var(--panel);
+    color: var(--text);
+    font-size: 11px;
+    font-weight: 650;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.nav-button:hover:not(:disabled) {
+    background: var(--panel-hover);
+    border-color: #465a76;
+}
+
+.nav-button svg { width: 14px; height: 14px; }
+
+.nav-button.primary {
+    background: var(--blue);
+    border-color: var(--blue);
+    color: white;
+}
+
+.nav-button.primary:hover:not(:disabled) {
+    background: var(--blue-hover);
+    border-color: var(--blue-hover);
+}
+
+.nav-button:disabled {
+    opacity: .35;
+    cursor: not-allowed;
+}
+
+/* EDITOR */
+
+.editor-container {
+    flex: 1;
+    min-width: 0;
+    position: relative;
+    background: #fff;
+}
+
+.editor-container > iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: none;
+    background: white;
+}
+
+/* LOADING */
+
+.status {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+    background: var(--background);
+    color: var(--muted);
+    font-size: 12px;
+    transition: opacity 200ms,visibility 200ms;
+}
+
+.status.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.spinner {
+    width: 25px;
+    height: 25px;
+    border: 2px solid #2b3c53;
+    border-top-color: var(--blue);
+    border-radius: 50%;
+    animation: spin .75s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* RESIZING */
+
+body.resizing,
+body.resizing * {
+    cursor: row-resize !important;
+    user-select: none !important;
+}
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+    :root { --sidebar-width: min(330px,88vw); }
+
+    .sidebar {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        z-index: 5;
+        height: 100%;
+        box-shadow: 8px 0 25px rgba(0,0,0,.2);
+    }
+
+    .sidebar.collapsed { box-shadow: none; }
+    .header-section,.header-divider { display: none; }
+    .brand { font-size: 14px; }
+    .copilot-link { padding: 0 8px; }
+    .copilot-link span { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,*::before,*::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+}
+</style>
 </head>
 
 <body>
 
-    <!-- HEADER -->
+<header class="header">
+    <button class="icon-button" id="toggleSidebar"
+        aria-label="Toggle sidebar" aria-expanded="true">
+        <i data-lucide="panel-left"></i>
+    </button>
 
-    <header class="header">
+    <a class="brand" href="https://learn.cattymod.app/">
+        <span class="brand-mark"><i data-lucide="graduation-cap"></i></span>
+        <span>CattyMod Learn</span>
+    </a>
 
-        <button
-            class="icon-button"
-            id="toggleSidebar"
-            aria-label="Toggle sidebar"
-            aria-expanded="true"
-        >
-            <i data-lucide="panel-left"></i>
-        </button>
+    <div class="header-divider"></div>
+    <span class="header-section">Editor tutorial</span>
+    <div class="header-spacer"></div>
 
-        <a class="brand" href="https://learn.cattymod.app/">
-            <span class="brand-mark">
-                <i data-lucide="graduation-cap"></i>
-            </span>
-            <span>CattyMod Learn</span>
-        </a>
+    <a class="copilot-link" href="https://cattymod.app/copilot"
+        target="_blank" rel="noopener noreferrer"
+        title="Get help from CattyMod Copilot">
+        <i data-lucide="bot"></i>
+        <span>CattyMod Copilot</span>
+        <i data-lucide="external-link"></i>
+    </a>
 
-        <div class="header-divider"></div>
+    <div class="header-divider"></div>
+    <span class="header-progress" id="progress">Loading...</span>
+</header>
 
-        <span class="header-section">Editor tutorial</span>
+<div class="layout">
 
-        <div class="header-spacer"></div>
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-content">
 
-        <a
-            class="copilot-link"
-            href="https://cattymod.app/copilot"
-            target="_blank"
-            rel="noopener noreferrer"
-            title="Get help from CattyMod Copilot"
-        >
-            <i data-lucide="bot"></i>
-            <span>CattyMod Copilot</span>
-            <i data-lucide="external-link"></i>
-        </a>
+            <section class="lesson-heading">
+                <div class="lesson-label">
+                    <i data-lucide="book-open"></i>
+                    Interactive lesson
+                </div>
+                <h1 id="lessonTitle">Loading lesson...</h1>
+                <p id="lessonDescription"></p>
+            </section>
 
-        <div class="header-divider"></div>
+            <section class="progress-section">
+                <div class="progress-info">
+                    <span>LESSON PROGRESS</span>
+                    <span id="progressPercent">0%</span>
+                </div>
+                <div class="progress-track" id="progressBar"
+                    role="progressbar" aria-label="Lesson progress"
+                    aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+            </section>
 
-        <span class="header-progress" id="progress">Loading...</span>
+            <nav class="step-list" id="stepList"
+                aria-label="Lesson steps"></nav>
 
-    </header>
+            <div class="resize-handle" id="resizeHandle"
+                role="separator" aria-label="Resize lesson panels"
+                aria-orientation="horizontal"
+                aria-valuemin="20" aria-valuemax="75"
+                aria-valuenow="57" tabindex="0"></div>
 
-    <!-- MAIN LAYOUT -->
-
-    <div class="layout">
-
-        <!-- SIDEBAR -->
-
-        <aside class="sidebar" id="sidebar">
-
-            <div class="sidebar-content">
-
-                <!-- LESSON HEADER -->
-
-                <section class="lesson-heading">
-
-                    <div class="lesson-label">
-                        <i data-lucide="book-open"></i>
-                        Interactive lesson
-                    </div>
-
-                    <h1 id="lessonTitle">Loading lesson...</h1>
-
-                    <p id="lessonDescription"></p>
-
-                </section>
-
-                <!-- PROGRESS -->
-
-                <section class="progress-section">
-
-                    <div class="progress-info">
-                        <span>LESSON PROGRESS</span>
-                        <span id="progressPercent">0%</span>
-                    </div>
-
-                    <div
-                        class="progress-track"
-                        id="progressBar"
-                        role="progressbar"
-                        aria-label="Lesson progress"
-                        aria-valuemin="0"
-                        aria-valuemax="100"
-                        aria-valuenow="0"
-                    >
-                        <div class="progress-fill" id="progressFill"></div>
-                    </div>
-
-                </section>
-
-                <!-- STEP LIST -->
-
-                <nav
-                    class="step-list"
-                    id="stepList"
-                    aria-label="Lesson steps"
-                ></nav>
-
-                <!-- RESIZE HANDLE -->
-
-                <div
-                    class="resize-handle"
-                    id="resizeHandle"
-                    role="separator"
-                    aria-label="Resize lesson panels"
-                    aria-orientation="horizontal"
-                    aria-valuemin="20"
-                    aria-valuemax="75"
-                    aria-valuenow="43"
-                    tabindex="0"
-                ></div>
-
-                <!-- CURRENT INSTRUCTIONS -->
-
-                <section class="step-content" id="stepContent">
-
-                    <div class="step-counter" id="stepCounter">
-                        STEP 1
-                    </div>
-
+            <section class="step-content" id="stepContent">
+                <div class="step-scroll" id="stepScroll">
+                    <div class="step-counter" id="stepCounter">STEP 1</div>
                     <h2 id="stepTitle">Welcome</h2>
 
-                    <!-- OPTIONAL XDTUBE VIDEO (STEP 1 ONLY) -->
-
                     <div class="lesson-video" id="lessonVideo">
-                        <iframe
-                            id="lessonVideoFrame"
+                        <iframe id="lessonVideoFrame"
                             title="CattyMod Intro"
                             frameborder="0"
                             allow="autoplay; fullscreen; picture-in-picture"
-                            allowfullscreen
-                        ></iframe>
+                            allowfullscreen></iframe>
                     </div>
 
-                    <div
-                        class="step-description"
-                        id="stepDescription"
-                    >
+                    <div class="step-description" id="stepDescription">
                         Loading instructions...
                     </div>
+                </div>
 
-                    <div class="navigation">
+                <div class="navigation">
+                    <button class="nav-button" id="previousButton" disabled>
+                        <i data-lucide="chevron-left"></i>
+                        Previous
+                    </button>
+                    <button class="nav-button primary" id="nextButton">
+                        Next
+                        <i data-lucide="chevron-right"></i>
+                    </button>
+                </div>
+            </section>
 
-                        <button
-                            class="nav-button"
-                            id="previousButton"
-                            disabled
-                        >
-                            <i data-lucide="chevron-left"></i>
-                            Previous
-                        </button>
+        </div>
+    </aside>
 
-                        <button
-                            class="nav-button primary"
-                            id="nextButton"
-                        >
-                            Next
-                            <i data-lucide="chevron-right"></i>
-                        </button>
+    <main class="editor-container">
+        <div class="status" id="status">
+            <div class="spinner"></div>
+            <span id="statusText">Loading your lesson...</span>
+        </div>
+        <iframe id="editor" title="CattyMod Editor"
+            allow="clipboard-read; clipboard-write"
+            allowfullscreen></iframe>
+    </main>
 
-                    </div>
+</div>
 
-                </section>
+<script>
+lucide.createIcons();
 
-            </div>
+const EDITOR_URL = "https://studio.cattymod.app/editor";
+const XDTUBE_EMBED_URL = "https://xdtube.lovable.app/embed/";
 
-        </aside>
+const query = new URLSearchParams(window.location.search);
+const MANIFEST_URL = query.get("manifest");
 
-        <!-- EDITOR -->
+const sidebar = document.getElementById("sidebar");
+const editor = document.getElementById("editor");
+const status = document.getElementById("status");
 
-        <main class="editor-container">
+const lessonTitle = document.getElementById("lessonTitle");
+const lessonDescription = document.getElementById("lessonDescription");
 
-            <div class="status" id="status">
-                <div class="spinner"></div>
-                <span id="statusText">Loading your lesson...</span>
-            </div>
+const lessonVideo = document.getElementById("lessonVideo");
+const lessonVideoFrame = document.getElementById("lessonVideoFrame");
 
-            <iframe
-                id="editor"
-                title="CattyMod Editor"
-                allow="clipboard-read; clipboard-write"
-                allowfullscreen
-            ></iframe>
+const stepList = document.getElementById("stepList");
+const stepCounter = document.getElementById("stepCounter");
+const stepTitle = document.getElementById("stepTitle");
+const stepDescription = document.getElementById("stepDescription");
+const stepScroll = document.getElementById("stepScroll");
 
-        </main>
+const previousButton = document.getElementById("previousButton");
+const nextButton = document.getElementById("nextButton");
 
-    </div>
+const progress = document.getElementById("progress");
+const progressFill = document.getElementById("progressFill");
+const progressPercent = document.getElementById("progressPercent");
+const progressBar = document.getElementById("progressBar");
 
-    <script>
-        // ==========================================
-        // INITIALIZE ICONS
-        // ==========================================
+const toggleButton = document.getElementById("toggleSidebar");
+const resizeHandle = document.getElementById("resizeHandle");
 
-        lucide.createIcons();
+let manifest = null;
+let currentStep = 0;
+let resizing = false;
+let panelRatio = 57;
 
-        // ==========================================
-        // CONFIGURATION
-        // ==========================================
+function buildEditorURL() {
+    const url = new URL(EDITOR_URL);
 
-        const EDITOR_URL =
-            "https://studio.cattymod.app/editor";
-
-        const XDTUBE_EMBED_URL =
-            "https://xdtube.lovable.app/embed/";
-
-        const query = new URLSearchParams(
-            window.location.search
-        );
-
-        const MANIFEST_URL = query.get("manifest");
-
-        // ==========================================
-        // ELEMENTS
-        // ==========================================
-
-        const sidebar = document.getElementById("sidebar");
-        const editor = document.getElementById("editor");
-
-        const status = document.getElementById("status");
-
-        const lessonTitle = document.getElementById("lessonTitle");
-        const lessonDescription = document.getElementById("lessonDescription");
-
-        const lessonVideo = document.getElementById("lessonVideo");
-        const lessonVideoFrame = document.getElementById("lessonVideoFrame");
-
-        const stepList = document.getElementById("stepList");
-        const stepCounter = document.getElementById("stepCounter");
-        const stepTitle = document.getElementById("stepTitle");
-        const stepDescription = document.getElementById("stepDescription");
-
-        const previousButton = document.getElementById("previousButton");
-        const nextButton = document.getElementById("nextButton");
-
-        const progress = document.getElementById("progress");
-        const progressFill = document.getElementById("progressFill");
-        const progressPercent = document.getElementById("progressPercent");
-        const progressBar = document.getElementById("progressBar");
-
-        const toggleButton = document.getElementById("toggleSidebar");
-
-        const resizeHandle = document.getElementById("resizeHandle");
-        const stepContent = document.getElementById("stepContent");
-
-        // ==========================================
-        // STATE
-        // ==========================================
-
-        let manifest = null;
-        let currentStep = 0;
-        let resizing = false;
-
-        // ==========================================
-        // EDITOR URL
-        // ==========================================
-
-        function buildEditorURL() {
-            const url = new URL(EDITOR_URL);
-
-            if (Array.isArray(manifest.parameters)) {
-                for (const parameter of manifest.parameters) {
-                    if (
-                        typeof parameter.name === "string" &&
-                        parameter.value !== undefined
-                    ) {
-                        url.searchParams.set(
-                            parameter.name,
-                            String(parameter.value)
-                        );
-                    }
-                }
+    if (Array.isArray(manifest.parameters)) {
+        for (const parameter of manifest.parameters) {
+            if (typeof parameter.name === "string" &&
+                parameter.value !== undefined) {
+                url.searchParams.set(parameter.name, String(parameter.value));
             }
+        }
+    }
 
-            if (
-                manifest.hash !== undefined &&
-                manifest.hash !== null &&
-                manifest.hash !== ""
-            ) {
-                url.hash = String(manifest.hash);
-            }
+    if (manifest.hash !== undefined &&
+        manifest.hash !== null &&
+        manifest.hash !== "") {
+        url.hash = String(manifest.hash);
+    }
 
-            return url.toString();
+    return url.toString();
+}
+
+function renderLessonVideo() {
+    const videoId = manifest.xdtube;
+
+    if (currentStep !== 0 ||
+        typeof videoId !== "string" ||
+        !/^[a-zA-Z0-9_-]+$/.test(videoId)) {
+        lessonVideo.classList.remove("visible");
+        lessonVideoFrame.removeAttribute("src");
+        return;
+    }
+
+    lessonVideoFrame.src =
+        XDTUBE_EMBED_URL + encodeURIComponent(videoId);
+
+    lessonVideo.classList.add("visible");
+}
+
+function renderMarkdown(element, markdown) {
+    const html = marked.parse(String(markdown || ""), {
+        gfm: true,
+        breaks: true
+    });
+
+    element.innerHTML = DOMPurify.sanitize(html, {
+        USE_PROFILES: { html: true }
+    });
+
+    element.querySelectorAll("a").forEach(link => {
+        const href = link.getAttribute("href") || "";
+
+        if (href.startsWith("https://") || href.startsWith("http://")) {
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+        }
+    });
+}
+
+function updateProgress() {
+    const total = manifest.steps.length;
+    const percentage = Math.round(((currentStep + 1) / total) * 100);
+
+    progress.textContent = `${currentStep + 1} / ${total}`;
+    progressPercent.textContent = `${percentage}%`;
+    progressFill.style.width = `${percentage}%`;
+
+    progressBar.setAttribute("aria-valuenow", percentage);
+}
+
+function renderSteps() {
+    const steps = manifest.steps;
+    stepList.replaceChildren();
+
+    steps.forEach((step, index) => {
+        const item = document.createElement("button");
+        item.type = "button";
+        item.className = "step-item";
+
+        if (index === currentStep) {
+            item.classList.add("active");
+            item.setAttribute("aria-current", "step");
         }
 
-        // ==========================================
-        // XDTUBE VIDEO
-        // ==========================================
-
-        function renderLessonVideo() {
-            const videoId = manifest.xdtube;
-
-            // Only show the video on step 1.
-            if (currentStep !== 0) {
-                lessonVideo.classList.remove("visible");
-                lessonVideoFrame.removeAttribute("src");
-                return;
-            }
-
-            // Hide the video if no valid video ID exists.
-            if (
-                typeof videoId !== "string" ||
-                !/^[a-zA-Z0-9_-]+$/.test(videoId)
-            ) {
-                lessonVideo.classList.remove("visible");
-                lessonVideoFrame.removeAttribute("src");
-                return;
-            }
-
-            // Load and display the video.
-            lessonVideoFrame.src =
-                XDTUBE_EMBED_URL + encodeURIComponent(videoId);
-
-            lessonVideo.classList.add("visible");
+        if (index < currentStep) {
+            item.classList.add("completed");
         }
 
-        // ==========================================
-        // MARKDOWN RENDERING
-        // ==========================================
+        const indexElement = document.createElement("span");
+        indexElement.className = "step-index";
 
-        function renderMarkdown(element, markdown) {
-            const source = String(markdown || "");
-
-            const html = marked.parse(source, {
-                gfm: true,
-                breaks: true
-            });
-
-            element.innerHTML = DOMPurify.sanitize(html, {
-                USE_PROFILES: {
-                    html: true
-                }
-            });
-
-            // Make external links open in a new tab.
-            element.querySelectorAll("a").forEach(link => {
-                const href = link.getAttribute("href") || "";
-
-                if (
-                    href.startsWith("https://") ||
-                    href.startsWith("http://")
-                ) {
-                    link.target = "_blank";
-                    link.rel = "noopener noreferrer";
-                }
-            });
+        if (index < currentStep) {
+            const check = document.createElement("i");
+            check.setAttribute("data-lucide", "check");
+            indexElement.appendChild(check);
+        } else {
+            indexElement.textContent = index + 1;
         }
 
-        // ==========================================
-        // PROGRESS
-        // ==========================================
+        const name = document.createElement("span");
+        name.className = "step-name";
+        name.textContent = step.title || "Untitled step";
 
-        function updateProgress() {
-            const total = manifest.steps.length;
+        item.append(indexElement, name);
+        item.addEventListener("click", () => goToStep(index));
 
-            const percentage = Math.round(
-                ((currentStep + 1) / total) * 100
-            );
+        stepList.appendChild(item);
+    });
 
-            progress.textContent =
-                `${currentStep + 1} / ${total}`;
+    const step = steps[currentStep];
 
-            progressPercent.textContent =
-                `${percentage}%`;
+    stepCounter.textContent =
+        `STEP ${currentStep + 1} OF ${steps.length}`;
 
-            progressFill.style.width =
-                `${percentage}%`;
+    stepTitle.textContent = step.title || "Untitled step";
 
-            progressBar.setAttribute(
-                "aria-valuenow",
-                percentage
-            );
-        }
+    renderLessonVideo();
 
-        // ==========================================
-        // RENDER STEPS
-        // ==========================================
+    renderMarkdown(stepDescription, step.description || "");
 
-        function renderSteps() {
-            const steps = manifest.steps;
+    previousButton.disabled = currentStep === 0;
+    nextButton.disabled = currentStep === steps.length - 1;
 
-            stepList.replaceChildren();
+    nextButton.innerHTML = currentStep === steps.length - 1
+        ? 'Finished <i data-lucide="check"></i>'
+        : 'Next <i data-lucide="chevron-right"></i>';
 
-            steps.forEach((step, index) => {
-                const item = document.createElement("button");
+    updateProgress();
+    lucide.createIcons();
 
-                item.type = "button";
-                item.className = "step-item";
+    const activeItem = stepList.children[currentStep];
 
-                if (index === currentStep) {
-                    item.classList.add("active");
-                    item.setAttribute("aria-current", "step");
-                }
-
-                if (index < currentStep) {
-                    item.classList.add("completed");
-                }
-
-                const indexElement =
-                    document.createElement("span");
-
-                indexElement.className = "step-index";
-
-                if (index < currentStep) {
-                    const check = document.createElement("i");
-
-                    check.setAttribute("data-lucide", "check");
-
-                    indexElement.appendChild(check);
-                } else {
-                    indexElement.textContent = index + 1;
-                }
-
-                const name = document.createElement("span");
-
-                name.className = "step-name";
-                name.textContent =
-                    step.title || "Untitled step";
-
-                item.append(indexElement, name);
-
-                item.addEventListener("click", () => {
-                    goToStep(index);
-                });
-
-                stepList.appendChild(item);
-            });
-
-            const step = steps[currentStep];
-
-            stepCounter.textContent =
-                `STEP ${currentStep + 1} OF ${steps.length}`;
-
-            stepTitle.textContent =
-                step.title || "Untitled step";
-
-            // Update video visibility whenever the step changes.
-            renderLessonVideo();
-
-            renderMarkdown(
-                stepDescription,
-                step.description || ""
-            );
-
-            previousButton.disabled =
-                currentStep === 0;
-
-            nextButton.disabled =
-                currentStep === steps.length - 1;
-
-            nextButton.innerHTML =
-                currentStep === steps.length - 1
-                    ? 'Finished <i data-lucide="check"></i>'
-                    : 'Next <i data-lucide="chevron-right"></i>';
-
-            updateProgress();
-
-            lucide.createIcons();
-
-            const activeItem =
-                stepList.children[currentStep];
-
-            if (activeItem) {
-                activeItem.scrollIntoView({
-                    behavior: "smooth",
-                    block: "nearest"
-                });
-            }
-
-            // Keep instructions at the top after changing steps.
-            stepContent.scrollTop = 0;
-        }
-
-        // ==========================================
-        // NAVIGATION
-        // ==========================================
-
-        function goToStep(index) {
-            if (
-                !manifest ||
-                index < 0 ||
-                index >= manifest.steps.length
-            ) {
-                return;
-            }
-
-            currentStep = index;
-
-            renderSteps();
-        }
-
-        previousButton.addEventListener("click", () => {
-            goToStep(currentStep - 1);
+    if (activeItem) {
+        activeItem.scrollIntoView({
+            behavior: "smooth",
+            block: "nearest"
         });
+    }
 
-        nextButton.addEventListener("click", () => {
-            goToStep(currentStep + 1);
-        });
+    stepScroll.scrollTop = 0;
+}
 
-        document.addEventListener("keydown", event => {
-            if (
-                event.target instanceof HTMLInputElement ||
-                event.target instanceof HTMLTextAreaElement ||
-                event.target?.isContentEditable
-            ) {
-                return;
-            }
+function goToStep(index) {
+    if (!manifest || index < 0 || index >= manifest.steps.length) return;
 
-            if (event.key === "ArrowLeft") {
-                goToStep(currentStep - 1);
-            }
+    currentStep = index;
+    renderSteps();
+}
 
-            if (event.key === "ArrowRight") {
-                goToStep(currentStep + 1);
-            }
-        });
+previousButton.addEventListener("click", () => {
+    goToStep(currentStep - 1);
+});
 
-        // ==========================================
-        // SIDEBAR COLLAPSE
-        // ==========================================
+nextButton.addEventListener("click", () => {
+    goToStep(currentStep + 1);
+});
 
-        toggleButton.addEventListener("click", () => {
-            const collapsed =
-                sidebar.classList.toggle("collapsed");
+document.addEventListener("keydown", event => {
+    if (
+        event.target instanceof HTMLInputElement ||
+        event.target instanceof HTMLTextAreaElement ||
+        event.target?.isContentEditable
+    ) return;
 
-            toggleButton.setAttribute(
-                "aria-expanded",
-                String(!collapsed)
-            );
-        });
+    if (event.key === "ArrowLeft") goToStep(currentStep - 1);
+    if (event.key === "ArrowRight") goToStep(currentStep + 1);
+});
 
-        // ==========================================
-        // RESIZABLE SIDEBAR PANELS
-        // ==========================================
+toggleButton.addEventListener("click", () => {
+    const collapsed = sidebar.classList.toggle("collapsed");
 
-        function resizePanels(clientY) {
-            const rect = sidebar.getBoundingClientRect();
+    toggleButton.setAttribute("aria-expanded", String(!collapsed));
+});
 
-            const heading =
-                document.querySelector(".lesson-heading");
+/* RESIZING */
 
-            const progressSection =
-                document.querySelector(".progress-section");
+function applyPanelRatio() {
+    stepList.style.flex = `0 1 ${panelRatio}%`;
+    stepContent.style.flex = `0 1 ${100 - panelRatio}%`;
 
-            const availableHeight =
-                rect.height -
-                heading.offsetHeight -
-                progressSection.offsetHeight -
-                resizeHandle.offsetHeight;
+    resizeHandle.setAttribute(
+        "aria-valuenow",
+        Math.round(panelRatio)
+    );
+}
 
-            if (availableHeight <= 0) return;
+function resizePanels(clientY) {
+    const content = document.querySelector(".sidebar-content");
+    const rect = content.getBoundingClientRect();
 
-            const relativeY =
-                clientY -
-                rect.top -
-                heading.offsetHeight -
-                progressSection.offsetHeight;
+    const heading = document.querySelector(".lesson-heading");
+    const progressSection = document.querySelector(".progress-section");
 
-            let topPercent =
-                (relativeY / availableHeight) * 100;
+    const fixedHeight =
+        heading.getBoundingClientRect().height +
+        progressSection.getBoundingClientRect().height +
+        resizeHandle.getBoundingClientRect().height;
 
-            topPercent = Math.max(
-                20,
-                Math.min(75, topPercent)
-            );
+    const availableHeight = rect.height - fixedHeight;
 
-            const bottomPercent = 100 - topPercent;
+    if (availableHeight <= 0) return;
 
-            stepList.style.flex =
-                `0 0 ${topPercent}%`;
+    const relativeY =
+        clientY - rect.top - fixedHeight;
 
-            stepContent.style.flex =
-                `0 0 ${bottomPercent}%`;
+    panelRatio = Math.max(
+        20,
+        Math.min(75, (relativeY / availableHeight) * 100)
+    );
 
-            resizeHandle.setAttribute(
-                "aria-valuenow",
-                Math.round(topPercent)
+    applyPanelRatio();
+}
+
+resizeHandle.addEventListener("pointerdown", event => {
+    if (sidebar.classList.contains("collapsed")) return;
+
+    resizing = true;
+    resizeHandle.classList.add("dragging");
+    document.body.classList.add("resizing");
+
+    resizeHandle.setPointerCapture(event.pointerId);
+    event.preventDefault();
+});
+
+resizeHandle.addEventListener("pointermove", event => {
+    if (resizing) resizePanels(event.clientY);
+});
+
+function stopResizing() {
+    if (!resizing) return;
+
+    resizing = false;
+    resizeHandle.classList.remove("dragging");
+    document.body.classList.remove("resizing");
+}
+
+resizeHandle.addEventListener("pointerup", stopResizing);
+resizeHandle.addEventListener("pointercancel", stopResizing);
+resizeHandle.addEventListener("lostpointercapture", stopResizing);
+
+resizeHandle.addEventListener("keydown", event => {
+    if (event.key !== "ArrowUp" && event.key !== "ArrowDown") return;
+
+    event.preventDefault();
+
+    const rect = resizeHandle.getBoundingClientRect();
+
+    resizePanels(
+        rect.top + rect.height / 2 +
+        (event.key === "ArrowDown" ? 20 : -20)
+    );
+});
+
+/* ERROR HANDLING */
+
+function showError(message) {
+    status.classList.remove("hidden");
+    status.replaceChildren();
+
+    const icon = document.createElement("i");
+    icon.setAttribute("data-lucide", "alert-circle");
+    icon.style.cssText = "width:28px;height:28px;color:#e58b8b";
+
+    const text = document.createElement("span");
+    text.style.cssText =
+        "max-width:340px;text-align:center;padding:0 20px";
+    text.textContent = message;
+
+    status.append(icon, text);
+    lucide.createIcons();
+
+    console.error(message);
+}
+
+/* LOAD MANIFEST */
+
+async function loadManifest() {
+    try {
+        if (!MANIFEST_URL) {
+            throw new Error(
+                "Missing manifest URL. Add ?manifest=YOUR_MANIFEST_URL"
             );
         }
 
-        resizeHandle.addEventListener("pointerdown", event => {
-            if (sidebar.classList.contains("collapsed")) return;
+        const manifestURL = new URL(MANIFEST_URL);
 
-            resizing = true;
-
-            resizeHandle.classList.add("dragging");
-            document.body.classList.add("resizing");
-
-            resizeHandle.setPointerCapture(event.pointerId);
-
-            event.preventDefault();
-        });
-
-        resizeHandle.addEventListener("pointermove", event => {
-            if (!resizing) return;
-
-            resizePanels(event.clientY);
-        });
-
-        function stopResizing() {
-            if (!resizing) return;
-
-            resizing = false;
-
-            resizeHandle.classList.remove("dragging");
-            document.body.classList.remove("resizing");
+        if (manifestURL.protocol !== "https:") {
+            throw new Error("The manifest must use HTTPS.");
         }
 
-        resizeHandle.addEventListener("pointerup", stopResizing);
-        resizeHandle.addEventListener("pointercancel", stopResizing);
-        resizeHandle.addEventListener("lostpointercapture", stopResizing);
+        const response = await fetch(manifestURL, {
+            cache: "no-cache"
+        });
 
-        resizeHandle.addEventListener("keydown", event => {
-            if (
-                event.key !== "ArrowUp" &&
-                event.key !== "ArrowDown"
-            ) {
-                return;
-            }
-
-            event.preventDefault();
-
-            const rect = resizeHandle.getBoundingClientRect();
-
-            resizePanels(
-                rect.top +
-                rect.height / 2 +
-                (event.key === "ArrowDown" ? 20 : -20)
+        if (!response.ok) {
+            throw new Error(
+                `Manifest loading failed (HTTP ${response.status}).`
             );
-        });
-
-        // ==========================================
-        // ERROR HANDLING
-        // ==========================================
-
-        function showError(message) {
-            status.classList.remove("hidden");
-
-            status.replaceChildren();
-
-            const icon = document.createElement("i");
-            icon.setAttribute("data-lucide", "alert-circle");
-            icon.style.cssText =
-                "width:28px;height:28px;color:#e58b8b";
-
-            const text = document.createElement("span");
-            text.style.cssText =
-                "max-width:340px;text-align:center;padding:0 20px";
-            text.textContent = message;
-
-            status.append(icon, text);
-
-            lucide.createIcons();
-
-            console.error(message);
         }
 
-        // ==========================================
-        // LOAD MANIFEST
-        // ==========================================
+        manifest = await response.json();
 
-        async function loadManifest() {
-            try {
-                if (!MANIFEST_URL) {
-                    throw new Error(
-                        "Missing manifest URL. Add ?manifest=YOUR_MANIFEST_URL"
-                    );
-                }
-
-                const manifestURL = new URL(MANIFEST_URL);
-
-                if (manifestURL.protocol !== "https:") {
-                    throw new Error(
-                        "The manifest must use HTTPS."
-                    );
-                }
-
-                const response = await fetch(manifestURL, {
-                    cache: "no-cache"
-                });
-
-                if (!response.ok) {
-                    throw new Error(
-                        `Manifest loading failed (HTTP ${response.status}).`
-                    );
-                }
-
-                manifest = await response.json();
-
-                if (
-                    !manifest ||
-                    !Array.isArray(manifest.steps) ||
-                    manifest.steps.length === 0
-                ) {
-                    throw new Error(
-                        "The manifest needs at least one lesson step."
-                    );
-                }
-
-                if (
-                    manifest.parameters !== undefined &&
-                    !Array.isArray(manifest.parameters)
-                ) {
-                    throw new Error(
-                        "Manifest parameters must be an array."
-                    );
-                }
-
-                lessonTitle.textContent =
-                    manifest.title || "Untitled lesson";
-
-                lessonDescription.textContent =
-                    manifest.description || "";
-
-                renderSteps();
-
-                editor.addEventListener("load", () => {
-                    status.classList.add("hidden");
-                }, { once: true });
-
-                editor.src = buildEditorURL();
-
-            } catch (error) {
-                showError(error.message);
-            }
+        if (!manifest ||
+            !Array.isArray(manifest.steps) ||
+            manifest.steps.length === 0) {
+            throw new Error(
+                "The manifest needs at least one lesson step."
+            );
         }
 
-        // ==========================================
-        // START
-        // ==========================================
+        if (manifest.parameters !== undefined &&
+            !Array.isArray(manifest.parameters)) {
+            throw new Error(
+                "Manifest parameters must be an array."
+            );
+        }
 
-        loadManifest();
+        lessonTitle.textContent = manifest.title || "Untitled lesson";
+        lessonDescription.textContent = manifest.description || "";
 
-    </script>
+        renderSteps();
+        applyPanelRatio();
+
+        editor.addEventListener("load", () => {
+            status.classList.add("hidden");
+        }, { once: true });
+
+        editor.src = buildEditorURL();
+
+    } catch (error) {
+        showError(error.message);
+    }
+}
+
+loadManifest();
+</script>
 
 </body>
 </html>
