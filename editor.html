@@ -292,7 +292,7 @@
         .lesson-video {
             display: none;
             width: 100%;
-            margin-top: 16px;
+            margin: 0 0 16px;
         }
 
         .lesson-video.visible {
@@ -951,18 +951,6 @@
 
                     <p id="lessonDescription"></p>
 
-                    <!-- OPTIONAL XDTUBE VIDEO -->
-
-                    <div class="lesson-video" id="lessonVideo">
-                        <iframe
-                            id="lessonVideoFrame"
-                            title="CattyMod Intro"
-                            frameborder="0"
-                            allow="autoplay; fullscreen; picture-in-picture"
-                            allowfullscreen
-                        ></iframe>
-                    </div>
-
                 </section>
 
                 <!-- PROGRESS -->
@@ -1019,6 +1007,18 @@
                     </div>
 
                     <h2 id="stepTitle">Welcome</h2>
+
+                    <!-- OPTIONAL XDTUBE VIDEO (STEP 1 ONLY) -->
+
+                    <div class="lesson-video" id="lessonVideo">
+                        <iframe
+                            id="lessonVideoFrame"
+                            title="CattyMod Intro"
+                            frameborder="0"
+                            allow="autoplay; fullscreen; picture-in-picture"
+                            allowfullscreen
+                        ></iframe>
+                    </div>
 
                     <div
                         class="step-description"
@@ -1177,6 +1177,14 @@
         function renderLessonVideo() {
             const videoId = manifest.xdtube;
 
+            // Only show the video on step 1.
+            if (currentStep !== 0) {
+                lessonVideo.classList.remove("visible");
+                lessonVideoFrame.removeAttribute("src");
+                return;
+            }
+
+            // Hide the video if no valid video ID exists.
             if (
                 typeof videoId !== "string" ||
                 !/^[a-zA-Z0-9_-]+$/.test(videoId)
@@ -1186,6 +1194,7 @@
                 return;
             }
 
+            // Load and display the video.
             lessonVideoFrame.src =
                 XDTUBE_EMBED_URL + encodeURIComponent(videoId);
 
@@ -1311,6 +1320,9 @@
 
             stepTitle.textContent =
                 step.title || "Untitled step";
+
+            // Update video visibility whenever the step changes.
+            renderLessonVideo();
 
             renderMarkdown(
                 stepDescription,
@@ -1586,9 +1598,6 @@
 
                 lessonDescription.textContent =
                     manifest.description || "";
-
-                // Show the optional XDTube video, if provided.
-                renderLessonVideo();
 
                 renderSteps();
 
