@@ -6,6 +6,10 @@
   "hash": "0",
   "steps": [
     {
+      "title": "Welcome!",
+      "description": "Today, we're creating a game where you catch falling items from the sky!\n\nLet's get started!"
+    },
+    {
       "title": "Choose a Backdrop",
       "description": "Open the Backdrops tab and choose the **Boardwalk** backdrop. You can choose another backdrop if you prefer!"
     },
